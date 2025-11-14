@@ -1,0 +1,517 @@
+/*
+====================================
+1. BASE & UTILITIES
+====================================
+*/
+
+:root {
+    --primary-color: #667eea;
+    /* A vibrant purple/blue for accents */
+    --secondary-color: #764ba2;
+    /* A deeper purple for emphasis */
+    --text-color: #333;
+    --light-bg: #f8f8ff;
+    /* Ghost white */
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --success-color: #4CAF50;
+    --warning-color: #FFC107;
+    --danger-color: #F44336;
+    --info-color: #2196F3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+}
+
+
+/*
+====================================
+2. HEADER & FOOTER
+====================================
+*/
+
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin-bottom: 5px;
+    font-size: 2.5em;
+}
+
+header .tagline {
+    font-size: 1.1em;
+    opacity: 0.8;
+}
+
+/* NEW: Auth bar */
+.auth-bar {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.auth-bar button {
+    padding: 6px 10px;
+    border: none;
+    background: var(--secondary-color);
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.auth-forms {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.auth-forms form {
+    background: var(--card-bg);
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+.auth-forms input {
+    width: 100%;
+    margin: 6px 0;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+.auth-forms button {
+    margin-top: 8px;
+}
+.auth-error {
+    color: var(--danger-color);
+    margin-top: 8px;
+}
+
+/* NEW: Reminder bar */
+.reminder-bar {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+.reminder-bar button {
+    padding: 6px 10px;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.reminder-bar #reminderStatus {
+    background: #fff;
+    color: #333;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* NEW: Tip toast */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.toast-content {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 14px;
+    min-width: 280px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.toast-actions button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.toast-actions #tipDoneBtn {
+    background: var(--success-color);
+    color: #fff;
+}
+.toast-actions #tipSnoozeBtn {
+    background: var(--secondary-color);
+    color: #fff;
+}
+
+footer {
+    background: #333;
+    color: #bbb;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer .disclaimer {
+    color: #ffdd57;
+    font-weight: bold;
+}
+
+
+/*
+====================================
+3. SEARCH SECTION
+====================================
+*/
+
+.search-section {
+    padding: 40px 0;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#searchInput {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    font-size: 1.1em;
+    outline: none;
+}
+
+#searchBtn {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background 0.3s ease;
+}
+
+#searchBtn:hover {
+    background: var(--secondary-color);
+}
+
+.search-results {
+    margin-top: 30px;
+}
+
+.search-results .empty-state,
+.search-results .error,
+.search-results .loading {
+    text-align: center;
+    padding: 30px;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.search-results .empty-state h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+
+/*
+====================================
+4. BROWSE SECTION & CARDS
+====================================
+*/
+
+.browse-section {
+    padding: 40px 0;
+}
+
+.browse-section h2 {
+    text-align: center;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.diseases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.disease-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border-left: 5px solid var(--primary-color);
+    position: relative;
+    min-height: 150px;
+    /* Ensures consistent height */
+}
+
+.disease-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.disease-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.disease-card p {
+    color: #555;
+    font-size: 0.95em;
+    margin-bottom: 20px;
+}
+
+
+/* Severity Badge on Card */
+
+.severity-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.85em;
+    font-weight: bold;
+    color: white;
+}
+
+
+/*
+====================================
+5. MODAL STYLES (Disease Details)
+====================================
+*/
+
+.modal {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(250, 241, 241, 0.947);
+    /* Black w/ opacity */
+    padding-top: 50px;
+}
+
+.modal.active {
+    display: block;
+}
+
+.modal-content {
+    background-color: #fefefe25;
+    margin: 5% auto;
+    /* 5% from the top and centered */
+    padding: 30px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 900px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 38px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#diseaseDetails {
+    padding-top: 20px;
+}
+
+.detail-header {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-header h2 {
+    color: var(--secondary-color);
+    font-size: 2em;
+}
+
+.detail-section {
+    margin-bottom: 30px;
+    padding: 15px 0;
+}
+
+.detail-section h3 {
+    color: var(--primary-color);
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+.items-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.item-card {
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.item-card h4 {
+    color: var(--text-color);
+    margin-bottom: 8px;
+    font-size: 1.2em;
+}
+
+.item-card p {
+    font-size: 0.95em;
+    margin-bottom: 5px;
+}
+
+
+/*
+====================================
+6. BADGE SPECIFIC STYLES
+====================================
+*/
+
+
+/* Severity Colors */
+
+.severity-low {
+    background-color: var(--success-color);
+}
+
+.severity-medium {
+    background-color: var(--warning-color);
+    color: #333;
+    /* Darker text for visibility */
+}
+
+.severity-high {
+    background-color: var(--danger-color);
+}
+
+
+/* Effectiveness Colors */
+
+.effectiveness {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.effectiveness-high {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.effectiveness-medium {
+    background-color: var(--info-color);
+    color: white;
+}
+
+.effectiveness-low {
+    background-color: var(--warning-color);
+    color: #333;
+}
+
+
+/*
+====================================
+7. UTILITY STYLES
+====================================
+*/
+
+.loading,
+.error {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.error {
+    color: var(--danger-color);
+}
+
+.loading {
+    color: var(--primary-color);
+}
+
+
+/*
+====================================
+8. MEDIA QUERIES (Responsiveness)
+====================================
+*/
+
+@media (max-width: 768px) {
+    .diseases-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 20px auto;
+    }
+    .search-box {
+        flex-direction: column;
+    }
+    #searchBtn {
+        padding: 15px;
+    }
+}
